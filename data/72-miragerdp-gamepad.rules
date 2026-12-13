@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Javier Sastre
+# SPDX-License-Identifier: GPL-2.0-or-later
+# The virtual game controllers of miragerdp-gamepad-helper: each node belongs to the user whose
+# client holds the controller, and to no one else: no seat (the physical seat's user would get
+# it through uaccess), no desktop (libinput would take the touchpad as a pointer).
+# At 72: after 70-uaccess and 71-seat add their tags, before 73-seat-late grants them.
+
+ACTION=="remove", GOTO="miragerdp_gamepad_end"
+
+# /dev/uhid for the helper's account only (and root): with it, any HID device can be made. The
+# static node too, so the module loads when the helper first opens it.
+KERNEL=="uhid", GROUP="miragerdp", MODE="0660", OPTIONS+="static_node=uhid"
+
+# Only the helper's devices: created through uhid, the HID parent's phys miragerdp/<uid>/<slot>.
+# The phys reaches each node down its parents: hid -> input -> event, js, mouse; hid -> hidraw.
+DEVPATH!="/devices/virtual/misc/uhid/*", GOTO="miragerdp_gamepad_end"
+SUBSYSTEM=="input", IMPORT{parent}="HID_PHYS"
+SUBSYSTEM=="hidraw", IMPORT{parent}="HID_PHYS"
+SUBSYSTEM=="leds|power_supply", IMPORT{parent}="HID_PHYS"
+ENV{HID_PHYS}!="miragerdp/*", GOTO="miragerdp_gamepad_end"
+
+# Removing the tags is not enough: udev keeps every tag a rule ever added (TAGS), and
+# 73-seat-late's TAG=="uaccess" matches those, so any later event (a package's udevadm trigger)
+# would grant the seat's active user. A seat that never exists, so neither udev's uaccess nor
+# logind has anyone to grant; libinput also leaves a device of another seat alone.
+TAG-="seat", TAG-="uaccess"
+ENV{LIBINPUT_IGNORE_DEVICE}="1"
+ENV{ID_SEAT}="seat-miragerdp"
+
+# Root's until the owner is known: if --udev-owner fails, the node stays root's.
+KERNEL=="event*|js*|mouse*|hidraw*", OWNER="root", GROUP="root", MODE="0600"
+KERNEL=="event*|js*|mouse*|hidraw*", PROGRAM="/usr/libexec/miragerdp-gamepad/miragerdp-gamepad-helper --udev-owner $env{HID_PHYS}", OWNER="%c"
+
+LABEL="miragerdp_gamepad_end"

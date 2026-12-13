@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+# cargo offline against the distribution's packaged crates (.cargo/config.toml), in a target
+# directory of the package's own.
+
+export CARGO_HOME = $(CURDIR)/debian/cargo-home
+export CARGO_TARGET_DIR = $(CURDIR)/debian/target
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	cargo build --release --offline
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	cargo test --release --offline
+endif
+
+override_dh_auto_install:
+
+override_dh_auto_clean:
+	rm -rf debian/cargo-home debian/target
+
+# Rust's debug information gains nothing from dwz.
+override_dh_dwz:

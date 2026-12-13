@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+#DEBHELPER#
+
+if [ "$1" = "configure" ] && command -v udevadm >/dev/null; then
+    # /dev/uhid to the miragerdp group (created above): the rules again, then the node.
+    udevadm control --reload-rules || true
+    udevadm trigger --action=change --subsystem-match=misc --sysname-match=uhid || true
+fi
+
+exit 0

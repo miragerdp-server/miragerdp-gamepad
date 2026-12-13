@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 Javier Sastre
+# SPDX-License-Identifier: GPL-2.0-or-later
+[Unit]
+Description=MirageRDP virtual game controllers
+Documentation=https://github.com/miragerdp-server/miragerdp-gamepad
+
+[Service]
+Type=exec
+ExecStart=/usr/libexec/miragerdp-gamepad/miragerdp-gamepad-helper
+User=miragerdp
+Group=miragerdp
+# The helper's socket, /run/miragerdp/gamepad.sock, which every user may reach.
+RuntimeDirectory=miragerdp
+RuntimeDirectoryMode=0755
+Restart=on-failure
+RestartSec=2
+
+# It needs /dev/uhid, its socket and the system bus (logind), nothing else.
+DevicePolicy=closed
+DeviceAllow=/dev/uhid rw
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectProc=invisible
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

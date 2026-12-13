@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Javier Sastre
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Only the crates Debian and Ubuntu package (librust-*-dev), never crates.io: the build is
+# offline, as distributions build it.
+[source.crates-io]
+replace-with = "debian"
+
+[source.debian]
+directory = "/usr/share/cargo/registry"
+
+[net]
+offline = true

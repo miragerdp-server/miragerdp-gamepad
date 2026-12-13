@@ -1,0 +1,3 @@
+debian/target/release/miragerdp-gamepad-helper usr/libexec/miragerdp-gamepad/
+data/72-miragerdp-gamepad.rules usr/lib/udev/rules.d/
+data/miragerdp-gamepad-helper.service usr/lib/systemd/system/

@@ -1,0 +1,6 @@
+miragerdp-gamepad (0.2.1) resolute; urgency=medium
+
+  * First release: the helper (miragerdp-gamepad) and the relay for
+    gnome-remote-desktop's channel door (miragerdp-gamepad-gnome).
+
+ -- Javier Sastre <support@miragerdp.com>  Sun, 13 Dec 2026 12:00:00 +0000

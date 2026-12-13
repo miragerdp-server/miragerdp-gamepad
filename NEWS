@@ -1,0 +1,11 @@
+0.2.1
+=====
+* First release: the helper, a sandboxed system service creating virtual
+  DualShock 4s through uhid for each user only, fed through a socket; and
+  the relay for gnome-remote-desktop's channel door
+* The MirageRDP::Gamepad protocol, version 1.0, and the handover to the
+  helper, version 1, documented in doc/
+* Examples: a scripted controller, and a client of the channel door
+
+Contributors:
+  Javier Sastre

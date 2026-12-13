@@ -1,0 +1,50 @@
+Source: miragerdp-gamepad
+Section: misc
+Priority: optional
+Maintainer: Javier Sastre <support@miragerdp.com>
+Build-Depends: debhelper-compat (= 13),
+               dh-sequence-installsysusers,
+               cargo,
+               rustc (>= 1.85),
+               librust-nix-dev (>= 0.30),
+               librust-nix+fs-dev,
+               librust-nix+poll-dev,
+               librust-nix+socket-dev,
+               librust-nix+uio-dev,
+               librust-nix+user-dev,
+               librust-zbus-dev (>= 5),
+               librust-zbus+default-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/miragerdp-server/miragerdp-gamepad
+Rules-Requires-Root: no
+
+Package: miragerdp-gamepad
+Architecture: linux-any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: miragerdp-gamepad-gnome
+Description: virtual game controllers fed through a socket, for each user only
+ Game controllers held somewhere else, such as at a remote desktop's client,
+ play this machine's games as if plugged into it: each becomes a virtual
+ DualShock 4, seen by Linux's own driver, Steam and SDL, with rumble and
+ light bar sent back.
+ .
+ This package is the helper: a sandboxed system service. A program of the
+ user's, the relay, hands it a socket speaking the MirageRDP::Gamepad
+ protocol, and the helper creates the virtual controllers through uhid for
+ that user only, invisible to other sessions and to the physical seat. Any
+ program can be a relay; miragerdp-gamepad-gnome is the one for GNOME
+ Remote Desktop.
+
+Package: miragerdp-gamepad-gnome
+Architecture: linux-any
+Depends: miragerdp-gamepad (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
+Enhances: gnome-remote-desktop
+Description: game controllers of RDP clients on GNOME Remote Desktop
+ Game controllers held at an RDP client that speaks the MirageRDP::Gamepad
+ protocol, such as MirageRDP, play the server's games as if plugged into
+ it, through miragerdp-gamepad's virtual controllers.
+ .
+ This package is the relay: a user service that opens the MirageRDP::Gamepad
+ channel through gnome-remote-desktop's channel door at each RDP connection
+ and hands it to miragerdp-gamepad's helper. It needs a gnome-remote-desktop
+ with the channel door.

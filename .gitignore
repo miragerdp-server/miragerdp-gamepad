@@ -1,0 +1,10 @@
+/target/
+/debian/target/
+/debian/cargo-home/
+/debian/.debhelper/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars
+/debian/miragerdp-gamepad/
+/debian/miragerdp-gamepad-gnome/
+__pycache__/

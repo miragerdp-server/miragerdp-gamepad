@@ -1,0 +1,3 @@
+debian/target/release/miragerdp-gamepad-relay usr/libexec/miragerdp-gamepad/
+data/miragerdp-gamepad-relay.service usr/lib/systemd/user/
+data/channels.d/miragerdp-gamepad.conf usr/share/gnome-remote-desktop/channels.d/

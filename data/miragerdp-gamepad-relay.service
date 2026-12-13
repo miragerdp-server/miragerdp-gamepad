@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Javier Sastre
+# SPDX-License-Identifier: GPL-2.0-or-later
+# A user unit, enabled for every user: opens MirageRDP's gamepad channel at each RDP connection
+# of the session and hands it to the helper. Not at the login screen (its accounts aren't
+# regular users), where the door doesn't offer the channel anyway.
+[Unit]
+Description=MirageRDP game controllers' relay
+
+[Service]
+Type=exec
+ExecCondition=/usr/libexec/miragerdp-gamepad/miragerdp-gamepad-relay --should-run
+ExecStart=/usr/libexec/miragerdp-gamepad/miragerdp-gamepad-relay
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+LockPersonality=yes
+RestrictRealtime=yes
+
+[Install]
+WantedBy=default.target

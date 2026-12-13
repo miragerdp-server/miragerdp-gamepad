@@ -1,0 +1,14 @@
+[package]
+name = "miragerdp-gamepad-helper"
+description = "Virtual game controllers through uhid, for each user only, fed through a socket"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+nix = { version = "0.30", features = ["socket", "uio", "poll", "fs", "user"] }
+zbus = "5"

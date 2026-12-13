@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Javier Sastre
+# SPDX-License-Identifier: GPL-2.0-or-later
+# miragerdp-gamepad: the helper and the relay, one cargo workspace, built offline from
+# Debian's and Ubuntu's packaged crates (.cargo/config.toml).
+[workspace]
+members = ["helper", "relay"]
+resolver = "3"
+
+[workspace.package]
+version = "0.2.1"
+edition = "2024"
+rust-version = "1.85"
+license = "GPL-2.0-or-later"
+repository = "https://github.com/miragerdp-server/miragerdp-gamepad"
+authors = ["Javier Sastre"]
