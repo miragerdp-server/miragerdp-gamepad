@@ -56,7 +56,7 @@ Then log out and in again, so the relay starts in your session. gnome-remote-des
 
 ### With GNOME Remote Desktop elsewhere
 
-The relay needs a gnome-remote-desktop with the channel door: the door lets a program in the session open an RDP dynamic virtual channel by name. It answers GNOME's [issue #394](https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/issues/394) and is being offered upstream; until it is merged, it is on the branch [`feat/rdp-channel-door`](https://gitlab.gnome.org/jsastrem/gnome-remote-desktop/-/tree/feat/rdp-channel-door) of a fork. The helper alone needs nothing but Linux's `uhid` and `hid-playstation`, and systemd.
+The relay needs a gnome-remote-desktop with the channel door: the door lets a program in the session open an RDP dynamic virtual channel by name. It answers GNOME's [issue #394](https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/issues/394) and is offered upstream in [merge request !475](https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/merge_requests/475); until it is merged, gnome-remote-desktop 50.2 with the door is on the branch [`feat/rdp-channel-door`](https://gitlab.gnome.org/jsastrem/gnome-remote-desktop/-/tree/feat/rdp-channel-door) of a fork, and packaged for Ubuntu in the PPA above. The helper alone needs nothing but Linux's `uhid` and `hid-playstation`, and systemd.
 
 ## Trying it
 
